@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fach 80 Teil 2 - Grundlagen des Fluges</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            display: flex;
+        }
+        .sidebar {
+            width: 300px;
+            background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .sidebar h1 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+        .nav-item {
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.1);
+        }
+        .nav-item:hover { background: rgba(255,255,255,0.2); }
+        .nav-item.active { background: #667eea; }
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+        .chapter { display: none; }
+        .chapter.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .chapter-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+        .chapter-header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .chapter-header p { font-size: 1.2em; opacity: 0.9; }
+        
+        .section { margin-bottom: 50px; }
+        .section h2 {
+            color: #2a5298;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+        
+        .info-box {
+            background: #f0f4ff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3); }
+        .card-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        .card-label { color: #666; font-size: 0.9em; }
+        
+        .formula {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.3em;
+            font-family: 'Courier New', monospace;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .formula-var { color: #667eea; font-weight: bold; }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .data-table th {
+            background: #2a5298;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        .data-table tr:hover { background: #f0f4ff; }
+        
+        .calculator {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .input-group { margin: 20px 0; }
+        .input-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2a5298;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        .input-group input:focus { outline: none; border-color: #667eea; }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover { background: #764ba2; }
+        
+        .result {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+        .result-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #155724;
+        }
+        
+        /* Fragen Styles */
+        .question-box {
+            background: #f8f9fa;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        .question-box h3 {
+            color: #2a5298;
+            margin: 0 0 10px 0;
+            font-size: 1.3em;
+        }
+        .question-text {
+            margin: 0 0 20px 0;
+            font-size: 1.1em;
+            color: #333;
+        }
+        .answer {
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.05em;
+        }
+        .answer:hover:not(.disabled) {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+        .answer.correct {
+            background: #d4edda !important;
+            border-color: #28a745 !important;
+            font-weight: bold;
+        }
+        .answer.correct::before { content: "✅ "; }
+        .answer.wrong {
+            background: #f8d7da !important;
+            border-color: #dc3545 !important;
+        }
+        .answer.wrong::before { content: "❌ "; }
+        .answer.disabled { cursor: not-allowed; opacity: 0.7; }
+        
+        canvas { max-width: 100%; margin: 20px 0; }
+        
+        ul.bullet-list {
+            margin: 15px 0 15px 30px;
+            line-height: 1.8;
+        }
+        ul.bullet-list li { margin: 8px 0; }
+        
+        @media (max-width: 968px) {
+            .container { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; }
+            .main-content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h1>✈️ Fach 80 - Teil 2</h1>
+            <p style="opacity: 0.8; margin-bottom: 30px;">Aerodynamik & Flugmechanik</p>
+            <div class="nav-item active" onclick="showChapter(1)">Lektion 1: Kurvenflug</div>
+            <div class="nav-item" onclick="showChapter(2)">Lektion 2: Strömungsabriss & Trudeln</div>
+            <div class="nav-item" onclick="showChapter(3)">Lektion 3: Steuerung</div>
+            <div class="nav-item" onclick="showChapter(4)">Lektion 4: Stabilität</div>
+            <div class="nav-item" onclick="showChapter(5)">Lektion 5: Propeller</div>
+            <div class="nav-item" onclick="showChapter(6)">Fragen</div>
+        </div>
+        
+        <div class="main-content">
+            <!-- Lektion 1: Kurvenflug -->
+            <div class="chapter active" id="chapter1">
+                <div class="chapter-header">
+                    <h1>🔄 Lektion 1: Kurvenflug</h1>
+                    <p>Kräfte und Geschwindigkeiten im Kreis</p>
+                </div>
+                
+                <div class="section">
+                    <h2>⚖️ Gleichgewicht im Gleitflug</h2>
+                    
+                    <p>Im <strong>stationären Gleitflug</strong> herrscht Kräftegleichgewicht:</p>
+                    
+                    <div class="grid">
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">Vertikal</h3>
+                            <p><strong>F<sub>Luft</sub> = F<sub>Gewicht</sub></strong></p>
+                            <small>Luftkraft gleicht Gewicht aus</small>
+                        </div>
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">Horizontal</h3>
+                            <p><strong>F<sub>Widerstand</sub> = F<sub>Schub</sub></strong></p>
+                            <small>Gewichtskomponente beschleunigt</small>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box">
+                        <p><strong>💡 Newton's Gesetze:</strong></p>
+                        <ul class="bullet-list">
+                            <li><strong>1. Gesetz:</strong> Ohne äussere Kraft oder im Gleichgewicht gibt es keine Bewegungsänderung</li>
+                            <li><strong>2. Gesetz:</strong> Wirkt eine äussere Kraft, ändert sich Geschwindigkeit oder Richtung (F = m × a)</li>
+                            <li><strong>3. Gesetz:</strong> Actio = Reactio (Gegenkraft ist gleichgross und entgegengesetzt)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>📊 Geschwindigkeitspolare</h2>
+                    
+                    <canvas id="polarChart" width="1200" height="450"></canvas>
+                    
+                    <table class="data-table">
+                        <tr>
+                            <th>Punkt</th>
+                            <th>Bedeutung</th>
+                            <th>Anwendung</th>
+                        </tr>
+                        <tr>
+                            <td><strong>A</strong></td>
+                            <td>Minimale Geschwindigkeit (V<sub>min</sub>)</td>
+                            <td>Landeanflug, Langsamflug</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B</strong></td>
+                            <td>Minimales Sinken</td>
+                            <td>Thermikflug (kreisen)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C</strong></td>
+                            <td>Bestes Gleiten</td>
+                            <td>Vorflug ohne Thermik</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D</strong></td>
+                            <td>V<sub>NE</sub> (Never Exceed)</td>
+                            <td>Maximale Geschwindigkeit</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ Einfluss von Ballast/Zuladung:</strong>
+                        <ul class="bullet-list">
+                            <li>Minimale Geschwindigkeit wird <strong>höher</strong></li>
+                            <li>Minimales Sinken wird <strong>höher</strong></li>
+                            <li>Bestes Gleiten bleibt <strong>unverändert</strong> (Gleitzahl konstant!)</li>
+                            <li>Optimale Vorfluggeschwindigkeit wird höher</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>🌀 Kurvenflug - Lastvielfaches</h2>
+                    
+                    <p>In einer Kurve muss der Auftrieb sowohl das Gewicht tragen als auch die Zentripetalkraft für die Kreisbahn aufbringen.</p>
+                    
+                    <div class="formula">
+                        Lastvielfaches <span class="formula-var">n</span> = <span class="formula-var">1 / cos(φ)</span>
+                    </div>
+                    
+                    <div class="info-box">
+                        <p><strong>φ</strong> = Querneigungswinkel (Schräglage)</p>
+                    </div>
+                    
+                    <h3>Typische Werte:</h3>
+                    <table class="data-table">
+                        <tr>
+                            <th>Schräglage φ</th>
+                            <th>Lastvielfaches n</th>
+                            <th>Auftrieb</th>
+                        </tr>
+                        <tr>
+                            <td>0° (Geradeausflug)</td>
+                            <td><strong>1,0</strong></td>
+                            <td>100% des Gewichts</td>
+                        </tr>
+                        <tr>
+                            <td>30°</td>
+                            <td><strong>1,15</strong></td>
+                            <td>115% des Gewichts</td>
+                        </tr>
+                        <tr>
+                            <td>45°</td>
+                            <td><strong>1,41</strong></td>
+                            <td>141% des Gewichts</td>
+                        </tr>
+                        <tr>
+                            <td>60°</td>
+                            <td><strong>2,0</strong></td>
+                            <td>200% des Gewichts</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="calculator">
+                        <h3>🧮 Lastvielfaches-Rechner</h3>
+                        
+                        <div class="input-group">
+                            <label for="bankAngle">Querneigungswinkel φ (°):</label>
+                            <input type="number" id="bankAngle" value="45" min="0" max="80">
+                        </div>
+                        
+                        <button onclick="calcLoadFactor()">🧮 Berechnen</button>
+                        
+                        <div id="loadResult" style="display: none;">
+                            <div class="result">
+                                <div><strong>Lastvielfaches n:</strong> <span class="result-value" id="loadFactor"></span></div>
+                                <div><strong>Auftrieb benötigt:</strong> <span class="result-value" id="liftPercent"></span>% des Gewichts</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>🚀 Geschwindigkeit im Kurvenflug</h2>
+                    
+                    <p>Um den erhöhten Auftrieb zu erzeugen, muss die Geschwindigkeit erhöht werden:</p>
+                    
+                    <div class="formula">
+                        V<sub>Kurve</sub> = √<span class="formula-var">n</span> × V<sub>Geradeaus</sub>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>Beispiel bei 45° Schräglage (n = 1,41):</strong>
+                        <p>Wenn V<sub>min</sub> im Geradeausflug 70 km/h ist:</p>
+                        <p>V<sub>min Kurve</sub> = √1,41 × 70 km/h ≈ <strong>83 km/h</strong></p>
+                        <p style="margin-top: 10px;">Die Minimalgeschwindigkeit <strong>steigt um ca. 19%</strong>!</p>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ Gefahr im Langsamflug:</strong>
+                        <p>Bei steileren Kurven im Langsamflug steigt die Überziehgeschwindigkeit deutlich an. Strömungsabriss kann die Folge sein!</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>📉 Sinken im Kurvenflug</h2>
+                    
+                    <div class="info-box">
+                        <p><strong>Auswirkungen der Schräglage:</strong></p>
+                        <ul class="bullet-list">
+                            <li>Minimales Sinken <strong>nimmt zu</strong> (höherer induzierter Widerstand)</li>
+                            <li>Kreisflugradien werden <strong>kleiner</strong></li>
+                            <li>Eigensinken steigt mit zunehmender Schräglage</li>
+                            <li>Bei zu steiler Schräglage verschlechtert sich das Steigen in der Thermik!</li>
+                        </ul>
+                    </div>
+                    
+                    <h3>💡 Optimale Thermikgeschwindigkeit</h3>
+                    <p>Die optimale Geschwindigkeit im Thermikkreisen liegt zwischen minimalem Sinken und minimaler Geschwindigkeit - abhängig von der Thermikstärke und dem Segelflugzeug.</p>
+                </div>
+            </div>
+            
+            <!-- Lektion 2: Strömungsabriss & Trudeln -->
+            <div class="chapter" id="chapter2">
+                <div class="chapter-header">
+                    <h1>⚠️ Lektion 2: Strömungsabriss & Trudeln</h1>
+                    <p>Gefährliche Flugzustände erkennen und vermeiden</p>
+                </div>
+                
+                <div class="section">
+                    <h2>🔴 Strömungsabriss (Stall)</h2>
+                    
+                    <p>Der Strömungsabriss tritt ein, wenn der <strong>kritische Anstellwinkel</strong> überschritten wird. Die Strömung löst sich vom Flügel ab und der Auftrieb bricht zusammen.</p>
+                    
+                    <h3>Ankündigung des Strömungsabrisses:</h3>
+                    <ul class="bullet-list">
+                        <li>🔇 <strong>Reduziertes Fahrtgeräusch</strong></li>
+                        <li>🎯 <strong>Steuer werden weich und beginnen zu schütteln</strong></li>
+                        <li>📉 <strong>Sinkgeschwindigkeit nimmt zu</strong></li>
+                        <li>⬇️ <strong>Flugzeugnase senkt sich</strong></li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ Ausleitung aus dem Überziehen:</strong>
+                        <ul class="bullet-list">
+                            <li>1. <strong>Knüppel nach vorne</strong> - Anstellwinkel verringern!</li>
+                            <li>2. <strong>Geschwindigkeit aufbauen</strong></li>
+                            <li>3. <strong>Sanft abfangen</strong> - nicht zu stark hochziehen!</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>🎥 Video-Empfehlung:</strong>
+                        <p><a href="https://youtu.be/B5zuI90RDOI" target="_blank" style="color: #667eea;">Stall Demonstration</a></p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>⚡ Dynamischer Strömungsabriss</h2>
+                    
+                    <p>Ein <strong>dynamischer Stall</strong> kann auftreten bei:</p>
+                    <ul class="bullet-list">
+                        <li>Schnellen Steuerbewegungen (z.B. abruptes Hochziehen)</li>
+                        <li>Böen und Turbulenzen</li>
+                        <li>Thermikanschnitt</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ Besonderheit:</strong>
+                        <p>Der dynamische Strömungsabriss erfolgt <strong>ohne Vorwarnung</strong> und überrascht den Piloten oft. Der kritische Anstellwinkel kann kurzzeitig überschritten werden.</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>🌀 Trudeln (Spin)</h2>
+                    
+                    <p>Trudeln ist ein <strong>asymmetrischer Strömungsabriss</strong> mit gleichzeitigem Drehen des Flugzeugs um alle drei Achsen.</p>
+                    
+                    <h3>Entstehung:</h3>
+                    <ul class="bullet-list">
+                        <li>Strömungsabriss bei gleichzeitigem <strong>Schieben</strong></li>
+                        <li>Eine Flügelseite stärker überzo gen als die andere</li>
+                        <li>Flugzeug kippt zur abgerissenen Seite ab</li>
+                        <li>Autorotation beginnt</li>
+                    </ul>
+                    
+                    <h3>Ankündigung:</h3>
+                    <ul class="bullet-list">
+                        <li>⚠️ <strong>Seitliches Abkippen</strong> des Flugzeugs</li>
+                        <li>Trudeln beginnt meist unerwartet</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ Ausleitung aus dem Trudeln:</strong>
+                        <p><strong>Immer gemäss Flight Manual (AFM) deines Flugzeugs!</strong></p>
+                        <p>Standardverfahren (falls nicht anders im AFM):</p>
+                        <ul class="bullet-list">
+                            <li>1. <strong>Seitenruder voll gegen die Drehrichtung</strong></li>
+                            <li>2. <strong>Höhenruder nachlassen</strong> (Knüppel nach vorne)</li>
+                            <li>3. <strong>Querruder neutral</strong></li>
+                            <li>4. Nach Stopp der Rotation: <strong>Sanft abfangen</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>🎥 Video-Empfehlung:</strong>
+                        <p><a href="https://www.youtube.com/watch?v=NACTj3A6-l0" target="_blank" style="color: #667eea;">Trudeln Demonstration</a></p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>🛡️ Prävention</h2>
+                    
+                    <div class="info-box">
+                        <strong>Wie vermeidet man Strömungsabriss und Trudeln?</strong>
+                        <ul class="bullet-list">
+                            <li>✅ Ausreichende Geschwindigkeit halten (besonders in Kurven!)</li>
+                            <li>✅ Koordiniert fliegen (kein Schieben!)</li>
+                            <li>✅ Sanfte Steuerbewegungen in Bodennähe</li>
+                            <li>✅ Bei Böen Geschwindigkeitszuschlag</li>
+                            <li>✅ Negative Schränkung sorgt für Strömungsabriss zuerst am Innenflügel</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lektion 3: Steuerung -->
+            <div class="chapter" id="chapter3">
+                <div class="chapter-header">
+                    <h1>🎮 Lektion 3: Steuerung</h1>
+                    <p>Achsen, Ruder und Auftriebshilfen</p>
+                </div>
+                
+                <div class="section">
+                    <h2>⚙️ Flugzeugachsen</h2>
+                    
+                    <table class="data-table">
+                        <tr>
+                            <th>Achse</th>
+                            <th>Steuerung</th>
+                            <th>Bewegung</th>
+                            <th>Stabilität</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Längsachse (x-x)</strong></td>
+                            <td>Querruder</td>
+                            <td>Rollen</td>
+                            <td>Querstabil</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Querachse (y-y)</strong></td>
+                            <td>Höhenruder</td>
+                            <td>Nicken</td>
+                            <td>Längsstabil</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hochachse (z-z)</strong></td>
+                            <td>Seitenruder</td>
+                            <td>Gieren</td>
+                            <td>Gierstabil</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="section">
+                    <h2>🎯 Wirkung der Steuerflächen</h2>
+                    
+                    <h3>Zwei Prinzipien:</h3>
+                    
+                    <div class="grid">
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">Pendelruder</h3>
+                            <p>Auftriebserzeugung durch <strong>Anstellwinkel</strong></p>
+                            <small>Gesamte Fläche wird angestellt</small>
+                        </div>
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">Leitwerk mit Ruder</h3>
+                            <p>Auftriebserzeugung durch <strong>Wölbung</strong></p>
+                            <small>Nur das Ruder wird ausgelenkt</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>↕️ Höhenruder</h2>
+                    
+                    <p>Das Höhenruder steuert das <strong>Nicken um die Querachse</strong>.</p>
+                    
+                    <ul class="bullet-list">
+                        <li>Knüppel <strong>nach vorne</strong> → Nase geht runter</li>
+                        <li>Knüppel <strong>nach hinten</strong> → Nase geht hoch</li>
+                        <li>Steuert primär den <strong>Anstellwinkel</strong>, nicht direkt die Höhe!</li>
+                    </ul>
+                    
+                    <div class="info-box">
+                        <strong>💡 Wichtig:</strong>
+                        <p>Das Höhenruder steuert den Anstellwinkel und damit indirekt die Geschwindigkeit. Die Höhe wird dann über die Geschwindigkeit und die Energieverwaltung gesteuert.</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>↔️ Seitenruder</h2>
+                    
+                    <p>Das Seitenruder steuert das <strong>Gieren um die Hochachse</strong>.</p>
+                    
+                    <h3>Funktionen:</h3>
+                    <ul class="bullet-list">
+                        <li>Koordinierter Kurvenflug</li>
+                        <li>Ausgleich des negativen Wendemoments</li>
+                        <li>Geradeausflug bei Seitenwind</li>
+                        <li>Slippen (mit Querruder gekreuzt)</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ Positives Schieberollmoment:</strong>
+                        <p>Bei Seitenrudereinsatz entsteht ein Rollmoment in die entgegengesetzte Richtung. Dieses muss mit dem Querruder ausgeglichen werden.</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>⟷ Querruder</h2>
+                    
+                    <p>Das Querruder steuert das <strong>Rollen um die Längsachse</strong>.</p>
+                    
+                    <ul class="bullet-list">
+                        <li>Einleiten und Beenden von Kurven</li>
+                        <li>Flügel horizontal halten</li>
+                        <li>Gegenseitige Ruderausschläge (eines hoch, eines runter)</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ Negatives Wendemoment:</strong>
+                        <p>Der aufwärts bewegte Querruder erzeugt mehr Widerstand als der abwärts bewegte. Dies führt zu einem <strong>Giermoment entgegen der Rollrichtung</strong>.</p>
+                        <p style="margin-top: 10px;">→ Muss mit <strong>Seitenruder</strong> ausgeglichen werden!</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>⚖️ Steuerdruck und Ausgleich</h2>
+                    
+                    <h3>Ausgleichsflächen:</h3>
+                    <p>Um den Steuerdruck zu reduzieren, werden <strong>Ausgleichsflächen</strong> vor dem Drehpunkt des Ruders angebracht. Sie erzeugen ein Gegenmoment und erleichtern die Ruderbetätigung.</p>
+                    
+                    <h3>Massenausgleich:</h3>
+                    <div class="warning-box">
+                        <strong>⚠️ Ruderflattern vermeiden:</strong>
+                        <p>Ohne Massenausgleich können die Ruder bei hohen Geschwindigkeiten zu <strong>flattern</strong> beginnen - eine gefährliche Schwingung!</p>
+                        <p style="margin-top: 10px;">Deshalb haben Ruder <strong>Gewichte</strong> vor der Drehachse montiert.</p>
+                        <p><a href="https://www.youtube.com/watch?v=RenbFgLZBNA&t=570s" target="_blank" style="color: #667eea;">Video: Ruderflattern</a></p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>🎚️ Trimmung</h2>
+                    
+                    <p>Die Trimmung ermöglicht es, das Flugzeug auf eine bestimmte Geschwindigkeit zu trimmen, ohne dauerhaft Steuerdruck halten zu müssen.</p>
+                    
+                    <div class="grid">
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">Flettnerruder</h3>
+                            <p>Kleines Ruder am Hauptruder</p>
+                            <small>Hauptsächlich bei Motorflugzeugen</small>
+                        </div>
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">Pendelruder</h3>
+                            <p>Änderung des Einstellwinkels</p>
+                            <small>Häufig bei Segelflugzeugen</small>
+                        </div>
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">Federtrimmung</h3>
+                            <p>Feder beeinflusst Knüppelposition</p>
+                            <small>Einfache Lösung</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>🛬 Auftriebshilfen</h2>
+                    
+                    <p>Auftriebshilfen erhöhen den maximalen Auftriebsbeiwert und ermöglichen langsameren Flug (wichtig für Landung!).</p>
+                    
+                    <table class="data-table">
+                        <tr>
+                            <th>Typ</th>
+                            <th>Wirkung</th>
+                            <th>Anwendung</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Spreizklappe</strong></td>
+                            <td>Flügelhinterkante klappt nach unten</td>
+                            <td>Einfache Landeklappe</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Spaltklappe</strong></td>
+                            <td>Klappe mit Spalt zur Flügeloberseite</td>
+                            <td>Verhindert vorzeitige Ablösung</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fowlerklappe</strong></td>
+                            <td>Klappe fährt nach hinten UND unten</td>
+                            <td>Vergrössert Flügelfläche zusätzlich</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vorflügel (Slat)</strong></td>
+                            <td>Zusätzliche Fläche an Vorderkante</td>
+                            <td>Energetisiert Grenzschicht</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="section">
+                    <h2>📐 Wölbklappen</h2>
+                    
+                    <p>Bei modernen Segelflugzeugen können die <strong>Wölbklappen</strong> in verschiedene Positionen gefahren werden:</p>
+                    
+                    <table class="data-table">
+                        <tr>
+                            <th>Position</th>
+                            <th>Verwendung</th>
+                            <th>Wirkung</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Positiv (↓)</strong></td>
+                            <td>Landung / Thermikflug</td>
+                            <td>Hoher Auftrieb, langsam</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Neutral (→)</strong></td>
+                            <td>Bestes Gleiten</td>
+                            <td>Optimale Gleitzahl</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Negativ (↑)</strong></td>
+                            <td>Schnellflug / Vorflug</td>
+                            <td>Wenig Widerstand bei hoher Geschwindigkeit</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="info-box">
+                        <strong>💡 Zusammenspiel mit Querruder:</strong>
+                        <p>Bei modernen Segelflugzeugen fahren die Querruder oft mit den Wölbklappen mit, um das Profil optimal anzupassen.</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>🛑 Bremsklappen</h2>
+                    
+                    <p>Bremsklappen (Airbrakes) erhöhen den Widerstand und ermöglichen steile Landeanflüge ohne Geschwindigkeitsaufbau.</p>
+                    
+                    <div class="grid">
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">Störklappen</h3>
+                            <p>Klappen auf der Flügeloberseite</p>
+                            <small>Stören die Strömung → Widerstand</small>
+                        </div>
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">Drehklappen</h3>
+                            <p>Klappen drehen aus dem Profil</p>
+                            <small>Oben UND unten → sehr effektiv</small>
+                        </div>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ Wichtig:</strong>
+                        <p>Bremsklappen reduzieren auch den Auftrieb! Im Landeanflug kann das Flugzeug bei zu frühem Ausfahren der Bremsen "durchsacken".</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lektion 4: Stabilität -->
+            <div class="chapter" id="chapter4">
+                <div class="chapter-header">
+                    <h1>⚖️ Lektion 4: Stabilität</h1>
+                    <p>Warum fliegt ein Flugzeug stabil?</p>
+                </div>
+                
+                <div class="section">
+                    <h2>📐 Begriffe</h2>
+                    
+                    <h3>Stabilität vs. Gleichgewicht</h3>
+                    <div class="info-box">
+                        <p><strong>Gleichgewicht:</strong> Alle Kräfte und Momente sind im Gleichgewicht</p>
+                        <p><strong>Stabilität:</strong> Das Flugzeug kehrt nach einer Störung von selbst zum Gleichgewicht zurück</p>
+                    </div>
+                    
+                    <h3>Arten der Stabilität:</h3>
+                    <table class="data-table">
+                        <tr>
+                            <th>Art</th>
+                            <th>Beschreibung</th>
+                            <th>Beispiel</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Statische Stabilität</strong></td>
+                            <td>Tendenz zur Rückkehr ins Gleichgewicht nach Störung</td>
+                            <td>Kugel in Mulde</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dynamische Stabilität</strong></td>
+                            <td>Verhalten während der Rückkehr (Schwingungen?)</td>
+                            <td>Pendel</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="info-box">
+                        <strong>🎥 Video-Empfehlung:</strong>
+                        <p><a href="https://www.youtube.com/watch?v=3mclp9QmCGs" target="_blank" style="color: #667eea;">Stabilität Demonstration</a></p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>↔️ Stabilität um die Längsachse (Querstabilität)</h2>
+                    
+                    <p>Die Querstabilität sorgt dafür, dass das Flugzeug nach einer seitlichen Störung (z.B. Böe) wieder zum horizontalen Flug zurückkehrt.</p>
+                    
+                    <h3>Faktoren für Querstabilität:</h3>
+                    
+                    <div class="grid">
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">V-Form (Dihedrale)</h3>
+                            <p>Flügel nach oben geneigt</p>
+                            <small>Häufigste Lösung</small>
+                        </div>
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">Hochdecker</h3>
+                            <p>Flügel über Schwerpunkt</p>
+                            <small>Pendelstabilität</small>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>💡 Wirkungsweise V-Form:</strong>
+                        <p>Bei Schrägstellung wird der tiefer liegende Flügel stärker angeströmt und erzeugt mehr Auftrieb → aufrichtendes Moment</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>↕️ Stabilität um die Querachse (Längsstabilität)</h2>
+                    
+                    <p>Die Längsstabilität sorgt dafür, dass das Flugzeug nach einer Störung im Längsneigungswinkel (Pitch) wieder zur Ausgangslage zurückkehrt.</p>
+                    
+                    <h3>Hauptfaktoren:</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Schwerpunktlage:</strong> Muss vor dem Neutralpunkt liegen!</li>
+                        <li><strong>Höhenleitwerk:</strong> Erzeugt stabilisierendes Moment</li>
+                        <li><strong>Flügelprofil:</strong> Momentenbeiwert des Profils</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <strong>⚠️ Schwerpunktlage kritisch:</strong>
+                        <p>Liegt der Schwerpunkt <strong>hinter</strong> dem Neutralpunkt, wird das Flugzeug <strong>instabil</strong> und ist nicht mehr sicher zu fliegen!</p>
+                        <p style="margin-top: 10px;">→ Deshalb immer Wägeprotokoll beachten und Beladung korrekt durchführen!</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>⟲ Stabilität um die Hochachse (Gierstabilität)</h2>
+                    
+                    <p>Die Gierstabilität sorgt dafür, dass das Flugzeug bei einer seitlichen Störung (Gieren) wieder in Richtung der Anströmung zeigt.</p>
+                    
+                    <h3>Hauptfaktoren:</h3>
+                    <div class="grid">
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">Seitenleitwerk</h3>
+                            <p>Flosse hinter Schwerpunkt</p>
+                            <small>Wie Pfeil-Befiederung</small>
+                        </div>
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">Pfeilung</h3>
+                            <p>Flügel nach hinten gepfeilt</p>
+                            <small>Zusätzliche Stabilisierung</small>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>💡 Zusammenhang der Stabilitäten:</strong>
+                        <p>Richtungsstabilität (Gierstabilität) erfordert sowohl Stabilität um die Hochachse als auch um die Längsachse. Alle drei Stabilitäten hängen zusammen!</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>🎯 Kräfte am Flügel (Wiederholung)</h2>
+                    
+                    <div class="info-box">
+                        <p><strong>Wichtige Punkte am Profil:</strong></p>
+                        <ul class="bullet-list">
+                            <li><strong>Resultierende Luftkraft:</strong> Aus Auftrieb und Widerstand</li>
+                            <li><strong>Druckpunkt:</strong> Wandert bei Anstellwinkelveränderung</li>
+                            <li><strong>Neutralpunkt:</strong> 25% der Profiltiefe von vorne</li>
+                            <li><strong>Schwerpunkt:</strong> Angriffspunkt der Gewichtskraft</li>
+                        </ul>
+                        
+                        <p style="margin-top: 15px;"><strong>Richtungen:</strong></p>
+                        <ul class="bullet-list">
+                            <li>Auftrieb: 90° zur Anströmung</li>
+                            <li>Widerstand: 180° zur Anströmung (entgegen)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lektion 5: Propeller -->
+            <div class="chapter" id="chapter5">
+                <div class="chapter-header">
+                    <h1>🔄 Lektion 5: Propeller</h1>
+                    <p>Eigenstarfähige Segelflugzeuge</p>
+                </div>
+                
+                <div class="section">
+                    <h2>✈️ Eigenstarfähige Segelflugzeuge</h2>
+                    
+                    <p>Moderne Segelflugzeuge können mit einem <strong>eingebauten Motor</strong> ausgestattet sein:</p>
+                    
+                    <div class="grid">
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">Klapptriebwerk</h3>
+                            <p>Motor fährt aus dem Rumpf</p>
+                            <small>Z.B. ASG 32, Arcus E</small>
+                        </div>
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">Frontmotor</h3>
+                            <p>Fest eingebauter Motor vorne</p>
+                            <small>Z.B. Stemme S10</small>
+                        </div>
+                        <div class="card">
+                            <h3 style="font-size: 1.2em; margin-bottom: 10px;">Eigenstarter</h3>
+                            <p>Nur für Start, dann Stillstand</p>
+                            <small>Z.B. ASK 21 Mi</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>🔄 Propeller-Grundlagen</h2>
+                    
+                    <p>Der Propeller ist im Prinzip ein <strong>rotierender Flügel</strong>. Jedes Propellerblatt ist ein Flügelprofil, das Auftrieb erzeugt - in diesem Fall nach vorne gerichtet = <strong>Schub</strong>.</p>
+                    
+                    <h3>Wichtige Begriffe:</h3>
+                    <table class="data-table">
+                        <tr>
+                            <th>Begriff</th>
+                            <th>Bedeutung</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Anstellwinkel</strong></td>
+                            <td>Winkel zwischen Profilsehne und Anströmung</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Steigung</strong></td>
+                            <td>Weg, den der Propeller pro Umdrehung theoretisch zurücklegt</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Slip</strong></td>
+                            <td>Differenz zwischen theoretischer und tatsächlicher Vorwärtsbewegung</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wirkungsgrad</strong></td>
+                            <td>Verhältnis zwischen abgegebener und aufgenommener Leistung</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="info-box">
+                        <strong>💡 Verstellpropeller:</strong>
+                        <p>Bei modernen Motorflugzeugen kann die <strong>Steigung</strong> des Propellers verstellt werden, um den Wirkungsgrad in verschiedenen Flugphasen zu optimieren:</p>
+                        <ul class="bullet-list">
+                            <li><strong>Kleine Steigung:</strong> Für Start (mehr Drehzahl, mehr Schub)</li>
+                            <li><strong>Grosse Steigung:</strong> Für Reiseflug (höhere Effizienz)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>⚙️ Propellereffekte</h2>
+                    
+                    <h3>Drehmoment:</h3>
+                    <p>Der Propeller erzeugt ein <strong>Drehmoment um die Längsachse</strong>, das mit dem Seitenruder ausgeglichen werden muss.</p>
+                    
+                    <h3>Kreiselmoment:</h3>
+                    <p>Bei Änderung der Fluglage wirkt das rotierende Propellermasse wie ein <strong>Kreisel</strong> und erzeugt zusätzliche Momente.</p>
+                    
+                    <div class="info-box">
+                        <strong>Praxistipp:</strong>
+                        <p>Diese Effekte sind bei Motorseglern meist gering, müssen aber beim Start beachtet werden - besonders bei seitlichem Bodenwind!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fragen Kapitel -->
+            <div class="chapter" id="chapter6">
+                <div class="chapter-header">
+                    <h1>📝 Fragen</h1>
+                    <p>Teste dein Wissen zu Teil 2!</p>
+                </div>
+                
+                <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+                    <h3 style="margin: 0 0 10px 0;">ℹ️ Anleitung</h3>
+                    <p>Klicke auf eine Antwort um zu sehen ob sie richtig (grün) oder falsch (rot) ist.</p>
+                </div>
+                
+                <div class="section">
+                    <h2>Kurvenflug</h2>
+                    
+                    <div class="question-box">
+                        <h3>Frage 1</h3>
+                        <p class="question-text">Welche Tangente vom Ursprung berührt die Polare im Punkt des besten Gleitens?</p>
+                        <div class="answer" onclick="checkAnswer(this, false)">A) Horizontale Tangente</div>
+                        <div class="answer" onclick="checkAnswer(this, true)">B) Tangente vom Ursprung (0,0)</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">C) Vertikale Tangente</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">D) Tangente parallel zur X-Achse</div>
+                    </div>
+                    
+                    <div class="question-box">
+                        <h3>Frage 2</h3>
+                        <p class="question-text">Wie ändert sich die Minimalgeschwindigkeit in einer Kurve mit 45° Querlage im Horizontalflug?</p>
+                        <div class="answer" onclick="checkAnswer(this, false)">A) Sie liegt tiefer</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">B) Sie bleibt gleich</div>
+                        <div class="answer" onclick="checkAnswer(this, true)">C) Sie liegt höher</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">D) Diese Änderung ist typenabhängig</div>
+                    </div>
+                    
+                    <div class="question-box">
+                        <h3>Frage 3</h3>
+                        <p class="question-text">Was verändert sich beim Flug mit Ballast?</p>
+                        <div class="answer" onclick="checkAnswer(this, false)">A) Minimales Sinken bleibt konstant</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">B) Minimale Geschwindigkeit bleibt konstant</div>
+                        <div class="answer" onclick="checkAnswer(this, true)">C) Gleitzahl bleibt konstant</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">D) Alle Werte ändern sich proportional</div>
+                    </div>
+                    
+                    <div class="question-box">
+                        <h3>Frage 4</h3>
+                        <p class="question-text">Das Lastvielfache bei 60° Schräglage beträgt?</p>
+                        <div class="answer" onclick="checkAnswer(this, false)">A) 1,41</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">B) 1,73</div>
+                        <div class="answer" onclick="checkAnswer(this, true)">C) 2,0</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">D) 2,5</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Strömungsabriss & Trudeln</h2>
+                    
+                    <div class="question-box">
+                        <h3>Frage 5</h3>
+                        <p class="question-text">Ankündigung eines Strömungsabrisses:</p>
+                        <div class="answer" onclick="checkAnswer(this, false)">A) Erhöhtes Fahrtgeräusch</div>
+                        <div class="answer" onclick="checkAnswer(this, true)">B) Steuer werden weich und schütteln</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">C) Knackgeräusche aus dem Flügel</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">D) Querruder blockieren</div>
+                    </div>
+                    
+                    <div class="question-box">
+                        <h3>Frage 6</h3>
+                        <p class="question-text">Ausleitung aus dem Trudeln (Standardverfahren):</p>
+                        <div class="answer" onclick="checkAnswer(this, true)">A) Seitenruder gegen Drehrichtung, Höhenruder nachlassen</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">B) Querruder gegen Drehrichtung, Höhenruder ziehen</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">C) Alle Ruder neutral, Motor Vollgas</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">D) Querruder in Drehrichtung, Seitenruder neutral</div>
+                    </div>
+                    
+                    <div class="question-box">
+                        <h3>Frage 7</h3>
+                        <p class="question-text">Dynamischer Strömungsabriss entsteht durch:</p>
+                        <div class="answer" onclick="checkAnswer(this, false)">A) Zu langsamen Flug</div>
+                        <div class="answer" onclick="checkAnswer(this, true)">B) Schnelle Steuerbewegungen oder Böen</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">C) Zu hohe Geschwindigkeit</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">D) Defekte Querruder</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Steuerung</h2>
+                    
+                    <div class="question-box">
+                        <h3>Frage 8</h3>
+                        <p class="question-text">Das Höhenruder steuert:</p>
+                        <div class="answer" onclick="checkAnswer(this, false)">A) Rollen um die Längsachse</div>
+                        <div class="answer" onclick="checkAnswer(this, true)">B) Nicken um die Querachse</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">C) Gieren um die Hochachse</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">D) Die Höhe direkt</div>
+                    </div>
+                    
+                    <div class="question-box">
+                        <h3>Frage 9</h3>
+                        <p class="question-text">Das negative Wendemoment entsteht durch:</p>
+                        <div class="answer" onclick="checkAnswer(this, false)">A) Seitenrudereinsatz</div>
+                        <div class="answer" onclick="checkAnswer(this, true)">B) Unterschiedlichen Widerstand der Querruder</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">C) Höhenrudereinsatz</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">D) Bremsklappeneinsatz</div>
+                    </div>
+                    
+                    <div class="question-box">
+                        <h3>Frage 10</h3>
+                        <p class="question-text">Wölbklappen in negativer Stellung werden verwendet für:</p>
+                        <div class="answer" onclick="checkAnswer(this, false)">A) Landung</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">B) Thermikflug</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">C) Bestes Gleiten</div>
+                        <div class="answer" onclick="checkAnswer(this, true)">D) Schnellflug / Vorflug</div>
+                    </div>
+                    
+                    <div class="question-box">
+                        <h3>Frage 11</h3>
+                        <p class="question-text">Massenausgleich an Rudern verhindert:</p>
+                        <div class="answer" onclick="checkAnswer(this, true)">A) Ruderflattern</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">B) Zu hohen Steuerdruck</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">C) Strömungsabriss</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">D) Trudeln</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Stabilität</h2>
+                    
+                    <div class="question-box">
+                        <h3>Frage 12</h3>
+                        <p class="question-text">Querstabilität wird hauptsächlich erreicht durch:</p>
+                        <div class="answer" onclick="checkAnswer(this, true)">A) V-Form der Flügel</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">B) Seitenleitwerk</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">C) Höhenleitwerk</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">D) Querruder</div>
+                    </div>
+                    
+                    <div class="question-box">
+                        <h3>Frage 13</h3>
+                        <p class="question-text">Der Schwerpunkt muss für Längsstabilität:</p>
+                        <div class="answer" onclick="checkAnswer(this, true)">A) Vor dem Neutralpunkt liegen</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">B) Hinter dem Neutralpunkt liegen</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">C) Am Neutralpunkt liegen</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">D) Am Druckpunkt liegen</div>
+                    </div>
+                    
+                    <div class="question-box">
+                        <h3>Frage 14</h3>
+                        <p class="question-text">Gierstabilität wird erreicht durch:</p>
+                        <div class="answer" onclick="checkAnswer(this, false)">A) V-Form der Flügel</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">B) Höhenleitwerk</div>
+                        <div class="answer" onclick="checkAnswer(this, true)">C) Seitenleitwerk und Pfeilung</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">D) Querruder</div>
+                    </div>
+                    
+                    <div class="question-box">
+                        <h3>Frage 15</h3>
+                        <p class="question-text">Statische Stabilität bedeutet:</p>
+                        <div class="answer" onclick="checkAnswer(this, true)">A) Tendenz zur Rückkehr ins Gleichgewicht</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">B) Keine Bewegung möglich</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">C) Gedämpfte Schwingungen</div>
+                        <div class="answer" onclick="checkAnswer(this, false)">D) Konstante Geschwindigkeit</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; padding: 40px; text-align: center; color: white;">
+                        <h2 style="color: white; border: none; margin: 0 0 20px 0;">🎓 Alle Fragen bearbeitet!</h2>
+                        <p style="font-size: 1.3em; margin-bottom: 20px;">
+                            Du hast alle 15 Prüfungsfragen zu Teil 2 durchgearbeitet!
+                        </p>
+                        <div style="background: rgba(255,255,255,0.2); border-radius: 10px; padding: 20px; margin: 20px 0;">
+                            <p style="font-size: 1.1em; line-height: 1.8;">
+                                <strong>Themen abgedeckt:</strong><br>
+                                ✓ Kurvenflug (4 Fragen)<br>
+                                ✓ Strömungsabriss & Trudeln (3 Fragen)<br>
+                                ✓ Steuerung (4 Fragen)<br>
+                                ✓ Stabilität (4 Fragen)
+                            </p>
+                        </div>
+                        <p style="font-size: 1.4em; font-weight: bold; margin-top: 30px;">
+                            Viel Erfolg bei der Theorieprüfung! ✈️
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Navigation
+        function showChapter(n) {
+            document.querySelectorAll('.chapter').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            document.getElementById('chapter' + n).classList.add('active');
+            document.querySelectorAll('.nav-item')[n-1].classList.add('active');
+            window.scrollTo(0, 0);
+        }
+        
+        // Polar chart - Realistische Geschwindigkeitspolare (volle Breite)
+        const polarCtx = document.getElementById('polarChart');
+        if (polarCtx) {
+            const c = polarCtx.getContext('2d');
+            const width = 1200;
+            const height = 450;
+            const marginLeft = 60;
+            const marginRight = 40;
+            const marginTop = 30;
+            const marginBottom = 60;
+            const plotWidth = width - marginLeft - marginRight;
+            const plotHeight = height - marginTop - marginBottom;
+            
+            // Skalierung: 0-300 km/h horizontal, 0-4.5 m/s vertikal
+            const scaleX = plotWidth / 300;  // Pixel pro km/h
+            const scaleY = plotHeight / 4.5;  // Pixel pro m/s
+            
+            const originX = marginLeft;
+            const originY = height - marginBottom;
+            
+            // Achsen
+            c.strokeStyle = '#333';
+            c.lineWidth = 2;
+            c.beginPath();
+            c.moveTo(originX, originY);
+            c.lineTo(width - marginRight, originY);
+            c.moveTo(originX, originY);
+            c.lineTo(originX, marginTop);
+            c.stroke();
+            
+            // Grid
+            c.strokeStyle = '#e0e0e0';
+            c.lineWidth = 1;
+            // Vertikale Linien (alle 25 km/h)
+            for(let v = 0; v <= 300; v += 25) {
+                c.beginPath();
+                c.moveTo(originX + v * scaleX, originY);
+                c.lineTo(originX + v * scaleX, marginTop);
+                c.stroke();
+            }
+            // Horizontale Linien (alle 0.5 m/s)
+            for(let s = 0; s <= 4.5; s += 0.5) {
+                c.beginPath();
+                c.moveTo(originX, originY - s * scaleY);
+                c.lineTo(width - marginRight, originY - s * scaleY);
+                c.stroke();
+            }
+            
+            // Labels X-Achse (Geschwindigkeit)
+            c.fillStyle = '#333';
+            c.font = '12px Arial';
+            c.textAlign = 'center';
+            for(let v = 0; v <= 300; v += 50) {
+                const x = originX + v * scaleX;
+                c.fillText(v.toString(), x, originY + 20);
+            }
+            c.font = '16px Arial';
+            c.fillText('Geschwindigkeit (km/h)', originX + plotWidth/2, originY + 45);
+            
+            // Labels Y-Achse (Sinken)
+            c.font = '12px Arial';
+            c.textAlign = 'right';
+            for(let s = 0; s <= 4.5; s += 0.5) {
+                const y = originY - s * scaleY;
+                c.fillText((-s).toFixed(1), originX - 10, y + 4);
+            }
+            c.save();
+            c.translate(20, originY - plotHeight/2);
+            c.rotate(-Math.PI/2);
+            c.font = '16px Arial';
+            c.textAlign = 'center';
+            c.fillText('Sinken (m/s)', 0, 0);
+            c.restore();
+            
+            // Realistische Polare mit den finalen Werten
+            const polarData = [
+                {v: 55, sink: 0.8},    // Vmin
+                {v: 60, sink: 0.64},
+                {v: 65, sink: 0.54},
+                {v: 70, sink: 0.48},
+                {v: 75, sink: 0.45},   // Min Sinken
+                {v: 80, sink: 0.46},
+                {v: 85, sink: 0.47},
+                {v: 90, sink: 0.48},
+                {v: 95, sink: 0.49},
+                {v: 100, sink: 0.50},
+                {v: 110, sink: 0.51},
+                {v: 120, sink: 0.53},  // Bestes Gleiten
+                {v: 130, sink: 0.58},
+                {v: 140, sink: 0.64},
+                {v: 150, sink: 0.71},
+                {v: 160, sink: 0.79},
+                {v: 170, sink: 0.88},
+                {v: 180, sink: 0.98},
+                {v: 190, sink: 1.09},
+                {v: 200, sink: 1.21},
+                {v: 210, sink: 1.4},   // VA
+                {v: 220, sink: 1.60},
+                {v: 230, sink: 1.82},
+                {v: 240, sink: 2.06},
+                {v: 250, sink: 2.32},
+                {v: 260, sink: 2.60},
+                {v: 270, sink: 2.90},
+                {v: 280, sink: 3.5}    // VNE - Kurve endet hier
+            ];
+            
+            // Polare zeichnen
+            c.strokeStyle = '#667eea';
+            c.lineWidth = 4;
+            c.beginPath();
+            polarData.forEach((p, i) => {
+                const x = originX + p.v * scaleX;
+                const y = originY - p.sink * scaleY;
+                if (i === 0) c.moveTo(x, y);
+                else c.lineTo(x, y);
+            });
+            c.stroke();
+            
+            // Tangente für bestes Gleiten - vom Ursprung (0,0)
+            const bestGlidePoint = {v: 120, sink: 0.53};
+            const bgX = originX + bestGlidePoint.v * scaleX;
+            const bgY = originY - bestGlidePoint.sink * scaleY;
+            
+            c.strokeStyle = '#4285F4';
+            c.lineWidth = 2;
+            c.setLineDash([8, 4]);
+            c.beginPath();
+            c.moveTo(originX, originY);  // Ursprung (0 km/h, 0 m/s)
+            // Verlängere die Tangente bis zum Rand
+            const slope = (bgY - originY) / (bgX - originX);
+            const endX = width - marginRight;
+            const endY = originY + slope * (endX - originX);
+            c.lineTo(endX, endY);
+            c.stroke();
+            c.setLineDash([]);
+            
+            // Gleitzahl berechnen
+            const glideRatio = (bestGlidePoint.v / 3.6) / bestGlidePoint.sink;
+            
+            // Punkte markieren
+            const points = [
+                {v: 55, sink: 0.8, label: 'A: Vmin', color: '#EA4335', offsetX: -90, offsetY: -20},
+                {v: 75, sink: 0.45, label: 'B: Min Sinken', color: '#34A853', offsetX: 25, offsetY: -20},
+                {v: 120, sink: 0.53, label: 'C: Best Glide', color: '#4285F4', offsetX: 25, offsetY: -20},
+                {v: 210, sink: 1.4, label: 'E: VA', color: '#F4B400', offsetX: -70, offsetY: 30},
+                {v: 280, sink: 3.5, label: 'D: VNE', color: '#DB4437', offsetX: -80, offsetY: 30}
+            ];
+            
+            points.forEach(p => {
+                const x = originX + p.v * scaleX;
+                const y = originY - p.sink * scaleY;
+                
+                // Punkt zeichnen
+                c.fillStyle = p.color;
+                c.beginPath();
+                c.arc(x, y, 7, 0, 2*Math.PI);
+                c.fill();
+                c.strokeStyle = 'white';
+                c.lineWidth = 2;
+                c.stroke();
+                
+                // Label ohne Detailwerte - GRÖSSER und weiter weg
+                c.fillStyle = p.color;
+                c.font = 'bold 16px Arial';
+                c.textAlign = 'left';
+                c.fillText(p.label, x + p.offsetX, y + p.offsetY);
+            });
+            
+            // Legende für Tangente - mit gleichen Farben
+            c.strokeStyle = '#4285F4';
+            c.lineWidth = 2;
+            c.setLineDash([8, 4]);
+            c.beginPath();
+            c.moveTo(850, 50);
+            c.lineTo(920, 50);
+            c.stroke();
+            c.setLineDash([]);
+            c.fillStyle = '#4285F4';
+            c.font = 'bold 14px Arial';
+            c.textAlign = 'left';
+            c.fillText('Tangente vom Ursprung = Bestes Gleiten', 930, 55);
+            
+            // Gleitzahl berechnen und anzeigen
+            const displayGlideRatio = (bestGlidePoint.v / 3.6) / bestGlidePoint.sink;
+            c.fillStyle = '#4285F4';
+            c.font = '13px Arial';
+            c.fillText(`Gleitzahl ≈ 1:${displayGlideRatio.toFixed(0)}`, 930, 72);
+        }
+        
+        // Load factor calculator
+        function calcLoadFactor() {
+            const angle = parseFloat(document.getElementById('bankAngle').value);
+            const angleRad = angle * Math.PI / 180;
+            const n = 1 / Math.cos(angleRad);
+            const liftPercent = n * 100;
+            
+            document.getElementById('loadFactor').textContent = n.toFixed(2);
+            document.getElementById('liftPercent').textContent = liftPercent.toFixed(0);
+            document.getElementById('loadResult').style.display = 'block';
+        }
+        
+        // Fragen functionality
+        function checkAnswer(element, isCorrect) {
+            const siblings = element.parentElement.querySelectorAll('.answer');
+            let alreadyAnswered = false;
+            
+            siblings.forEach(sib => {
+                if (sib.classList.contains('correct') || sib.classList.contains('wrong')) {
+                    alreadyAnswered = true;
+                }
+            });
+            
+            if (alreadyAnswered) return;
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('wrong');
+                siblings.forEach(sib => {
+                    const onclickStr = sib.getAttribute('onclick');
+                    if (onclickStr && onclickStr.includes('true')) {
+                        sib.classList.add('correct');
+                    }
+                });
+            }
+            
+            siblings.forEach(sib => sib.classList.add('disabled'));
+        }
+    </script>
+</body>
+</html>

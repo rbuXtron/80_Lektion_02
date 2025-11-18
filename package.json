@@ -1,0 +1,13 @@
+{
+  "name": "fach80-grundlagen-des-fluges_02",
+  "version": "1.0.0",
+  "description": "Interaktiver Online-Kurs für Segelflugpiloten - Grundlagen des Fluges",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 3000",
+    "deploy": "vercel"
+  },
+  "keywords": ["segelflug", "aerodynamik", "ausbildung"],
+  "author": "SG Säntis",
+  "license": "MIT"
+}
